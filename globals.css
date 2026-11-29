@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@theme {
+  --color-forest: #14271d;
+  --color-meadow: #78954a;
+  --color-growth: #dcebba;
+  --color-sky: #c5dfe7;
+  --color-cloud: #f7f8f4;
+  --color-carbon: #141614;
+  --color-mist: #eef2e8;
+  --color-line: #dde3d6;
+  --color-ink-2: #3a4a40;
+  --color-muted: #4a5a50;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-cloud); scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-cloud); color: var(--color-forest); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  ::selection { background: var(--color-growth); color: var(--color-forest); }
+  :focus-visible { outline: 2px solid var(--color-meadow); outline-offset: 3px; border-radius: 4px; }
+  em { font-style: italic; }
+}
+
+@layer components {
+  .wrap { max-width: 1320px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+  .serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #5b6a60; }
+  .eyebrow-light { color: var(--color-growth); }
+  .h-section { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(40px, 4.8vw, 72px); line-height: 1; margin: 0; }
+  .lead { font-size: 18px; line-height: 1.6; color: var(--color-ink-2); margin: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: var(--color-forest); color: var(--color-cloud); font-weight: 500; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; transition: transform .25s ease, background-color .25s ease; }
+  .btn:hover { transform: translateY(-1px); background: #1f3a2b; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #fff; border: 1px solid #c9d2c0; color: var(--color-forest); font-weight: 500; font-size: 15px; text-decoration: none; cursor: pointer; transition: transform .25s ease, border-color .25s ease; }
+  .btn-ghost:hover { transform: translateY(-1px); border-color: var(--color-forest); }
+  .card { border-radius: 18px; background: #fff; border: 1px solid var(--color-line); }
+  .chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #c9d2c0; background: #fff; font: 500 15px var(--font-sans); color: var(--color-forest); cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--color-forest); border-color: var(--color-forest); color: var(--color-cloud); }
+  .chip:disabled { opacity: .45; cursor: not-allowed; }
+  .field { min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #c9d2c0; background: #fff; font: 16px var(--font-sans); color: var(--color-forest); width: 100%; }
+  .field[aria-invalid="true"] { border-color: #c2410c; }
+  .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--color-growth); border-top-color: var(--color-meadow); animation: spin 1s linear infinite; flex: none; }
+  .w { display: inline-block; overflow: clip; vertical-align: bottom; padding: 0 .03em .1em; margin: 0 -.03em -.1em; }
+  .w > span { display: inline-block; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
+.fade-up { animation: fadeUp .45s cubic-bezier(.2,.8,.2,1) both; }
+
+/* Hide the load-in headline words until GSAP plays them, only when JS runs and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-words="load"] .w > span { transform: translateY(112%); }
+  html.js [data-fade="load"] { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up, .spinner { animation: none; }
+  .motion-video { display: none; }
+}
+@keyframes zoomIn { from { opacity: .3; transform: scale(1.18); } }
